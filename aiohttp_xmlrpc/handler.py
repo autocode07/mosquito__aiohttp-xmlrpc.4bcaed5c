@@ -145,19 +145,6 @@ class XMLRPCView(View, metaclass=XMLRPCViewMeta):
         return self._format_success(result)
 
     @staticmethod
-    def _format_success(result):
-        xml_response = etree.Element("methodResponse")
-        xml_params = etree.Element("params")
-        xml_param = etree.Element("param")
-        xml_value = etree.Element("value")
-
-        xml_value.append(py2xml(result))
-        xml_param.append(xml_value)
-        xml_params.append(xml_param)
-        xml_response.append(xml_params)
-        return xml_response
-
-    @staticmethod
     def _format_error(exception: Exception):
         xml_response = etree.Element("methodResponse")
         xml_fault = etree.Element("fault")
