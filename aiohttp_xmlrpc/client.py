@@ -60,15 +60,6 @@ class ServerProxy(object):
         return root
 
     def _parse_response(self, body, method_name):
-        try:
-            if log.getEffectiveLevel() <= logging.DEBUG:
-                log.debug("Server response: \n%s", body.decode())
-
-            parser = etree.XMLParser(huge_tree=self.huge_tree)
-            response = etree.fromstring(body, parser)
-            schema.assertValid(response)
-        except etree.DocumentInvalid:
-            raise ValueError("Invalid body")
 
         result = response.xpath("//params/param/value/*")
         if result:
