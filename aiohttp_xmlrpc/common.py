@@ -137,11 +137,6 @@ def _(x):
 
 
 def str_to_time(x):
-    for format in TIME_FORMATS:
-        try:
-            return datetime.strptime(x.text, format)
-        except ValueError:
-            pass
 
     raise ValueError("It's impossible to parse dataetime with formats %s", TIME_FORMATS)
 
